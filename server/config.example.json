@@ -1,0 +1,24 @@
+{
+    "http_host": "0.0.0.0",
+    "http_port": 3000,
+    "ws_path": "/ws",
+    "webrtc": {
+        "ice_servers": [
+            { "urls": ["stun:stun.l.google.com:19302"] }
+        ]
+    },
+    "jwt": {
+        "secret": "your-hmac-secret-here",
+        "jwk": {}
+    },
+    "admin_user_id": "admin",
+    "codec": {
+        "video_codec": "avc",
+        "video_bitrate": 4000000,
+        "key_frame_interval": 60
+    },
+    "max_frame_rate": 30,
+    "default_width": 1920,
+    "default_height": 1080,
+    "db_path": "./shadow_wolf.db"
+}

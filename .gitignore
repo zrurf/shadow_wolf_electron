@@ -1,0 +1,15 @@
+# MacOS Cache
+.DS_Store
+
+# IDE Files
+.vscode/
+.idea/
+
+# AI Files
+.trae/
+
+.dev/
+.deploy/
+
+node_modules/
+dist/

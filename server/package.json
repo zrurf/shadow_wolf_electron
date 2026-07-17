@@ -1,0 +1,71 @@
+{
+  "name": "shadow-wolf",
+  "version": "1.0.0",
+  "description": "Shadow Wolf Server",
+  "main": "./out/main/index.js",
+  "author": "Zrurf",
+  "homepage": "https://github.com/zrurf/shadow_wolf",
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint --cache .",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "start": "electron-vite preview",
+    "dev": "electron-vite dev",
+    "prebuild": "node -e \"const{cpSync,existsSync,mkdirSync}=require('fs');const s='../client/dist';const d='out/client/dist';if(existsSync(s)){mkdirSync(d,{recursive:!0});cpSync(s,d,{recursive:!0});console.log('client/dist copied')}else{console.log('client/dist not found, skipping')}\"",
+    "build": "npm run typecheck && electron-vite build",
+    "postinstall": "node scripts/setup-native-deps.js && electron-builder install-app-deps",
+    "build:unpack": "npm run build && electron-builder --dir",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux",
+    "setup": "node -e \"console.log('请使用以下命令安装依赖:\\n  PowerShell: $env:ELECTRON_MIRROR=\\'https://npmmirror.com/mirrors/electron/\\'; npm install\\n  CMD: set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ && npm install')\""
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "@fastify/cors": "^11.3.0",
+    "@fastify/static": "^10.1.0",
+    "@mediabunny/server": "^1.50.8",
+    "better-sqlite3": "^12.11.1",
+    "cbor-x": "^1.6.4",
+    "fastify": "^5.10.0",
+    "jsonwebtoken": "^9.0.3",
+    "mediabunny": "^1.50.8",
+    "node-av": "^6.1.1",
+    "werift": "^0.23.0",
+    "ws": "^8.21.1"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config-prettier": "^3.0.0",
+    "@electron-toolkit/eslint-config-ts": "^3.1.0",
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.1.1",
+    "@types/ws": "^8.18.1",
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^6.0.0-beta.1",
+    "eslint": "^10.7.0",
+    "prettier": "^3.9.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.4"
+  },
+  "allowScripts": {
+    "node-av": true,
+    "@seydx/node-av-win32-x64-msvc@5.2.3": true,
+    "better-sqlite3": true,
+    "cbor-extract": true,
+    "esbuild": true,
+    "electron-winstaller": true
+  },
+  "overrides": {
+    "@shinyoshiaki/binary-data": "npm:@seydx/binary-data@0.6.2"
+  },
+  "optionalDependencies": {
+    "@seydx/node-av-win32-x64-msvc": "^5.2.3"
+  }
+}
